@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy — Trames</title>
-  <meta name="description" content="Privacy Policy for Trames, a local-first Linux workspace for iPadOS.">
+  <title>Privacy Policies — Project Trames</title>
+  <meta name="description" content="Per-product privacy policies for Project Trames applications and services.">
   <link rel="icon" type="image/png" href="../assets/trames-icon.png">
   <link rel="stylesheet" href="../assets/styles.css">
 </head>
@@ -28,104 +28,25 @@
 
   <main class="prose">
     <div class="container-narrow">
-      <h1>Trames Privacy Policy</h1>
+      <h1>Privacy Policies</h1>
       <div class="meta">
-        <strong>Effective Date:</strong> November 29, 2026 &nbsp;&bull;&nbsp;
-        <strong>Developer:</strong> Project Trames &nbsp;&bull;&nbsp;
-        <strong>Contact:</strong> <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a>
+        Privacy policies are published per product so each platform reflects its exact permissions, storage boundaries, and distribution channels.
       </div>
 
-      <h2>1. Summary</h2>
-      <p>
-        Trames is a local-first Linux workspace for iPadOS. Your Linux environments, files, terminal sessions, and browser bookmarks stay on your device.
-      </p>
+      <div class="feature-grid" style="margin: 28px 0 36px;">
+        <div class="card">
+          <span class="card-tag">iPadOS</span>
+          <h3>Trames for iPad</h3>
+          <p>Covers the iPadOS App Store build, TestFlight beta builds, local sandbox &amp; App Group storage, on-demand iPadOS permissions, and support channels.</p>
+          <a class="card-link" href="ipad/">Read iPad Privacy Policy &rarr;</a>
+        </div>
+      </div>
+
+      <h2>General Principles Across Project Trames</h2>
       <ul>
-        <li><strong>No Developer Analytics or Ads:</strong> The production App Store version of Trames contains no third-party analytics SDKs, advertising frameworks, cross-app tracking, or automatic background log uploaders.</li>
-        <li><strong>No User Account:</strong> Trames does not require registration or sign-in and does not operate a user database.</li>
-        <li><strong>Clear Data Boundaries:</strong> Data handling differs between the production App Store app, Apple TestFlight beta builds, user-initiated external network connections, and public vs. private support channels. Each is detailed below.</li>
-      </ul>
-
-      <h2>2. Production App Store Build</h2>
-
-      <h3>2.1 Data Stored Locally on Your Device</h3>
-      <p>
-        All application data is stored locally within the iPadOS app sandbox and its dedicated App Group container (used by the File Provider and Share extensions):
-      </p>
-      <ul>
-        <li>Linux root filesystems, installed packages, and user files</li>
-        <li>Environment profiles (TOML configurations), built-in browser bookmarks, and app preferences (<code>UserDefaults</code>)</li>
-        <li>Scoped folder bookmarks you explicitly authorize through the iPadOS Files picker</li>
-      </ul>
-      <p>The Developer cannot access this local data.</p>
-
-      <h3>2.2 Device Permissions</h3>
-      <p>Trames requests iPadOS permissions strictly on demand for user-initiated features:</p>
-      <ul>
-        <li><strong>Local Network:</strong> Used only when tools inside your Linux environment or the built-in browser connect to services on your local network.</li>
-        <li><strong>Microphone:</strong> Used only if you explicitly enable audio input for a Linux environment.</li>
-        <li><strong>Files and Folders:</strong> Used only when you explicitly mount a folder from the Files app, share files into Trames via the Share Sheet, or browse environments through the iPadOS Files app.</li>
-      </ul>
-      <p>Granting these permissions enables local functionality on your device and does not transmit data to the Developer.</p>
-
-      <h3>2.3 Diagnostics and Crash Reports</h3>
-      <p>The production app does not automatically upload logs or crash reports to the Developer.</p>
-      <ul>
-        <li>If you enable Apple&rsquo;s system-wide <strong>&ldquo;Share With App Developers&rdquo;</strong> setting in iPadOS, Apple may provide anonymized crash and energy reports through App Store Connect.</li>
-        <li>Any other diagnostic log (such as an environment preparation log) is shared only if you manually export and send it to us.</li>
-      </ul>
-
-      <h2>3. User-Initiated Network Connections</h2>
-      <p>
-        When you initialize a Linux distribution, run package managers (such as <code>apk</code> or <code>apt</code>), open websites in the built-in browser, or use command-line network tools inside Linux, your device communicates directly with those external servers (for example, Alpine or Debian mirrors, GitHub, or hosts you specify).
-      </p>
-      <p>
-        Those external servers are not operated by Project Trames. Their handling of IP addresses, requests, and metadata is governed by their respective privacy policies.
-      </p>
-
-      <h2>4. TestFlight Beta Builds</h2>
-      <p>
-        If you install a pre-release build of Trames through <strong>Apple TestFlight</strong>, Apple automatically collects crash logs and beta usage information and shares them with Apple and the Developer under Apple&rsquo;s TestFlight Terms of Service. Optional TestFlight feedback you submit may include screenshots, comments, and any details you choose to provide.
-      </p>
-
-      <h2>5. Community Channels and Support</h2>
-      <h3>5.1 Public Channels (GitHub Issues, Pull Requests, Discussions)</h3>
-      <ul>
-        <li>Information posted in public GitHub repositories or discussions is publicly visible.</li>
-        <li>Public bug reports and pull requests may be triaged and reviewed with AI-assisted developer workflows.</li>
-        <li><strong>Please do not post passwords, private keys, personal data, or sensitive logs in public issues or pull requests.</strong></li>
-      </ul>
-
-      <h3>5.2 Private Support and Security Reports</h3>
-      <ul>
-        <li>Emails sent to <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a> and private security reports are kept private and are never published without your permission.</li>
-        <li>We use private correspondence solely to respond to your inquiry, troubleshoot the reported issue, or coordinate a security fix.</li>
-        <li>If you voluntarily provide diagnostic logs for troubleshooting, sensitive tokens or personal identifiers are never shared with third parties without your explicit consent.</li>
-      </ul>
-
-      <h2>6. Data Retention and Deletion</h2>
-      <ul>
-        <li><strong>On-Device Data:</strong> Delete any environment inside Trames (<strong>Environments &amp; Settings &rarr; &hellip; &rarr; Delete Environment&hellip;</strong>) or uninstall Trames to permanently remove all local data and sandboxed files from your iPad.</li>
-        <li><strong>Support Emails:</strong> Retained only as long as needed to resolve your request or meet legal obligations. You may request deletion of your support correspondence at any time by emailing <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a>.</li>
-      </ul>
-
-      <h2>7. Children&rsquo;s Privacy</h2>
-      <p>
-        Trames is a developer and general-purpose computing tool not directed at children under 13 (or the applicable minimum age in your jurisdiction), and Project Trames does not knowingly collect personal information from children.
-      </p>
-
-      <h2>8. Changes to This Policy</h2>
-      <p>
-        We may update this Privacy Policy as Trames evolves. Material changes will be reflected by updating the Effective Date at the top of this page.
-      </p>
-
-      <h2>9. Contact</h2>
-      <p>
-        For privacy questions, data-deletion requests, or support, please contact:
-      </p>
-      <ul>
-        <li><strong>Developer:</strong> Project Trames</li>
-        <li><strong>Email:</strong> <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a></li>
-        <li><strong>Support Page:</strong> <a href="https://project-trames.github.io/support/">https://project-trames.github.io/support/</a></li>
+        <li><strong>Local-First by Design:</strong> Linux environments, files, and configurations are designed to run and stay locally on your device.</li>
+        <li><strong>No Developer Analytics or Ads:</strong> Official Trames applications do not bundle advertising SDKs or cross-app tracking.</li>
+        <li><strong>Contact:</strong> For privacy questions or data-deletion requests regarding any Project Trames product, email <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a>.</li>
       </ul>
     </div>
   </main>
