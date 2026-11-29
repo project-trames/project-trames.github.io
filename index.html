@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Trames — Local Linux Workspace for iPad, macOS &amp; Linux</title>
-  <meta name="description" content="Trames is a local-first Linux workspace for iPadOS, macOS, and Linux featuring Alpine and Debian environments, native Wayland windows, built-in localhost web preview, and Files app integration.">
+  <title>Trames — Local Linux Workspaces for iPad, macOS &amp; Linux</title>
+  <meta name="description" content="Project Trames builds local-first, cross-platform Linux workspaces and a shared Rust runtime for iPadOS, macOS, and Linux.">
   <link rel="icon" type="image/png" href="assets/trames-icon.png">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -16,8 +16,9 @@
         <span>Trames</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
+        <a href="#platforms">Platforms</a>
+        <a href="#features">Capabilities</a>
+        <a href="#ipad-preview">iPad</a>
         <a href="support/">Support</a>
         <a href="privacy/">Privacy</a>
         <a href="https://github.com/project-trames" target="_blank" rel="noopener">GitHub</a>
@@ -28,49 +29,76 @@
   <main>
     <section class="hero">
       <div class="container">
-        <span class="pill">Open Source &bull; Local-First Linux Workspace</span>
-        <h1>Run Real Linux Environments Locally on iPad</h1>
+        <span class="pill">Open Source &bull; Cross-Platform Local Linux Runtime</span>
+        <h1>Run Real Linux Workspaces Across iPad, macOS, and Linux</h1>
         <p class="lead">
-          Trames brings Alpine and Debian Linux environments directly to your iPad with multi-tab terminals,
-          floating Wayland graphical windows, a built-in localhost web preview browser, and seamless iPadOS Files integration.
+          Project Trames is an open-source, local-first Linux workspace platform powered by a shared Rust runtime.
+          Run isolated Alpine and Debian environments with native terminals, Wayland graphical windows, and local networking across your devices.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">View on GitHub</a>
-          <a class="btn btn-secondary" href="support/">Documentation &amp; Support</a>
-          <a class="btn btn-secondary" href="privacy/">Privacy Policy</a>
+          <a class="btn btn-primary" href="#platforms">Explore Platforms</a>
+          <a class="btn btn-secondary" href="https://github.com/project-trames" target="_blank" rel="noopener">GitHub Organization</a>
+          <a class="btn btn-secondary" href="support/">Support &amp; Docs</a>
         </div>
         <div class="hero-shot">
-          <img src="assets/shot-multiwindow.png" alt="Trames multi-window floating terminal and built-in localhost browser on iPad">
+          <img src="assets/shot-multiwindow.png" alt="Trames for iPad running floating terminal and built-in localhost browser side by side">
         </div>
       </div>
     </section>
 
-    <section id="features" class="section section-subtle">
+    <section id="platforms" class="section section-subtle">
       <div class="container">
         <div class="section-header">
-          <h2>Built for Real Development Workflows</h2>
-          <p>No remote server required. Everything runs directly on your device with full control over environments, files, and local ports.</p>
+          <h2>One Runtime, Multiple Platforms</h2>
+          <p>Every Trames host shares the same core Linux runtime, environment manifest format, and CLI workflows—adapted natively to each platform.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="card">
+            <span class="card-tag">iPadOS</span>
+            <h3>Trames for iPad</h3>
+            <p>A native SwiftUI workspace for Apple Silicon iPads with multi-tab and floating windows, Wayland &amp; Vulkan graphics, built-in localhost web preview, and live iPadOS Files mounts.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">trames-ipad &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">macOS</span>
+            <h3>Trames for macOS</h3>
+            <p>Native macOS environment manager and CLI for Apple Silicon Macs with local Linux environments, shared folders, Wayland/Vulkan graphics, and bridge networking.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-mac" target="_blank" rel="noopener">trames-mac &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Linux</span>
+            <h3>Trames for Linux</h3>
+            <p>Lightweight, portable Linux environments and CLI management on ARM64 Linux hosts using the same manifest format and runtime semantics as Apple hosts.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-linux" target="_blank" rel="noopener">trames-linux &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Core Architecture</span>
+            <h3>Shared Runtime &amp; CLI</h3>
+            <p>Modular Rust crates implementing the Linux compatibility layer, VFS storage with WAL, userspace networking, native Wayland/Vulkan bridges, and unified CLI protocol.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-runtime" target="_blank" rel="noopener">trames-runtime &rarr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shared Capabilities</h2>
+          <p>No remote server required. Everything executes locally on your hardware with consistent configuration across hosts.</p>
         </div>
         <div class="feature-grid">
           <div class="card">
             <h3>Multi-Distro Environments</h3>
-            <p>Create and manage multiple isolated Alpine Linux and Debian environments with customizable CPU cores, memory limits, login users, and working directories.</p>
+            <p>Create and manage isolated Alpine Linux and Debian environments with per-environment CPU, memory, login user, and working directory settings.</p>
           </div>
           <div class="card">
-            <h3>Floating Windows &amp; Wayland GUI</h3>
-            <p>Detach terminals, graphical Wayland applications, and browser tabs into resizable floating windows—with optional Apple GPU Vulkan acceleration.</p>
+            <h3>Wayland &amp; Vulkan Graphics</h3>
+            <p>Built-in native Wayland compositor and optional hardware-accelerated Vulkan bridge for running standard ARM64 Linux graphical applications.</p>
           </div>
           <div class="card">
-            <h3>Built-in Localhost Browser</h3>
-            <p>Automatically detects listening TCP ports inside your active Linux environment so you can preview local web apps on <code>127.0.0.1</code> with one tap.</p>
-          </div>
-          <div class="card">
-            <h3>Native iPadOS Files Integration</h3>
-            <p>Read and write directly to <code>/mnt/iPad/Shared</code>, mount custom folders from the Files app, share files into Linux via Share Sheet, or browse rootfs via File Provider.</p>
-          </div>
-          <div class="card">
-            <h3>iPad-Ready Terminal Ergonomics</h3>
-            <p>Dedicated accessory key bar with Esc, Ctrl, Tab, F1–F8, arrow keys, and touch mouse-mode toggle—designed for both hardware keyboards and touch use.</p>
+            <h3>Seamless Host Interop</h3>
+            <p>Live host folder mounts, clipboard sharing, audio I/O, and direct local port access—including a built-in localhost web preview browser on iPad.</p>
           </div>
           <div class="card">
             <h3>Private &amp; Local-First</h3>
@@ -80,22 +108,22 @@
       </div>
     </section>
 
-    <section id="screenshots" class="section">
+    <section id="ipad-preview" class="section section-subtle">
       <div class="container">
         <div class="section-header">
-          <h2>Designed for iPadOS</h2>
-          <p>Native SwiftUI environment management paired with a high-performance Rust Linux runtime.</p>
+          <h2>Trames for iPad Preview</h2>
+          <p>A closer look at our iPadOS app—bringing desktop-style floating windows, Wayland apps, and native Files sharing to iPad.</p>
         </div>
         <div class="gallery-grid">
           <figure class="gallery-item">
-            <img src="assets/shot-wayland.png" alt="Native Wayland GTK3 editor running beside Linux terminal">
+            <img src="assets/shot-wayland.png" alt="Native Wayland GTK3 editor running beside Linux terminal on iPad">
             <figcaption class="gallery-caption">
               <strong>Native Wayland Graphical Windows</strong>
               <span>Run Linux desktop GUI applications seamlessly alongside your shell sessions.</span>
             </figcaption>
           </figure>
           <figure class="gallery-item">
-            <img src="assets/shot-environments.png" alt="Multi-distro environment configuration in Trames">
+            <img src="assets/shot-environments.png" alt="Multi-distro environment configuration in Trames for iPad">
             <figcaption class="gallery-caption">
               <strong>Per-Environment Configuration</strong>
               <span>Configure CPU cores, memory headroom, boot mode, login user, and shell per distribution.</span>
@@ -122,13 +150,14 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Project Trames. Licensed under GPL-3.0-or-later.</div>
+      <div>&copy; 2026 Project Trames. Open source under GPL-3.0-or-later.</div>
       <div class="footer-links">
         <a href="privacy/">Privacy Policy</a>
         <a href="support/">Support</a>
         <a href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">iPad</a>
         <a href="https://github.com/project-trames/trames-mac" target="_blank" rel="noopener">macOS</a>
         <a href="https://github.com/project-trames/trames-linux" target="_blank" rel="noopener">Linux</a>
+        <a href="https://github.com/project-trames/trames-runtime" target="_blank" rel="noopener">Runtime</a>
       </div>
     </div>
   </footer>
