@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Support — Trames for iPad</title>
+  <meta name="description" content="Help, FAQ, and support channels for Trames for iPad on iPadOS.">
+  <link rel="icon" type="image/png" href="../../assets/trames-icon.png">
+  <link rel="stylesheet" href="../../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="../">
+        <img src="../../assets/trames-icon.png" alt="Trames for iPad icon">
+        <span>Trames for iPad</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../../">Project Home</a>
+        <a href="../">iPad Home</a>
+        <a class="active" href="./">Support</a>
+        <a href="../privacy/">Privacy</a>
+        <a href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="prose">
+    <div class="container-narrow">
+      <p style="margin-bottom: 12px; font-size: 14px;"><a href="../">&larr; Back to Trames for iPad</a></p>
+      <h1>Trames for iPad &mdash; Support</h1>
+      <div class="meta">
+        Need help setting up a Linux environment on iPad, reporting a bug, or requesting a feature? Reach out through any channel below.
+      </div>
+
+      <div class="callout">
+        <p><strong>Direct Email Support:</strong> <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a> &nbsp;&bull;&nbsp; <strong>Bug Reports &amp; Feature Requests:</strong> <a href="https://github.com/project-trames/trames-ipad/issues" target="_blank" rel="noopener">GitHub Issues</a></p>
+      </div>
+
+      <h2>Quick Start FAQ</h2>
+
+      <h3>How do I create an Alpine or Debian Linux environment?</h3>
+      <p>
+        Open <strong>Environments &amp; Settings</strong> (sliders icon in the top-right corner), tap <strong>+ New Environment</strong>, choose <strong>Alpine</strong> or <strong>Debian</strong>, and tap <strong>Create</strong>. Trames downloads and initializes the root filesystem locally on your iPad.
+      </p>
+
+      <h3>How do I share files between iPadOS and Linux?</h3>
+      <p>
+        The built-in shared folder is mounted live at <code>/mnt/iPad/Shared</code> (accessible in the iPadOS Files app under <strong>On My iPad &rarr; Trames</strong>). You can also add custom folders under <strong>Environments &amp; Settings &rarr; Files and Sharing</strong>, or use the iPadOS Share Sheet from any app to send files directly to <code>/mnt/iPad/Shared/Imports</code>.
+      </p>
+
+      <h3>How do I preview a local web server running in Linux?</h3>
+      <p>
+        Start your web server in the terminal (for example, <code>python3 -m http.server 8080</code>), then tap <strong>+ &rarr; New Browser</strong>. The built-in browser automatically lists detected local listening ports so you can open <code>http://127.0.0.1:8080</code> with one tap—no port forwarding required.
+      </p>
+
+      <h3>How do I detach a tab into a floating window?</h3>
+      <p>
+        Press and drag any terminal, browser, or Wayland app tab downward from the top tab bar into the workspace. Drag its title bar to reposition, drag the bottom-right corner to resize, or tap the dock icon to return it to the tab bar.
+      </p>
+
+      <h3>How do I change the interface language or theme?</h3>
+      <p>
+        Open <strong>Environments &amp; Settings &rarr; General Settings</strong> to switch <strong>Interface Style</strong> (Follow System, Light, Dark) or <strong>Language</strong> (Follow System, English, Simplified Chinese) immediately without restarting your running Linux sessions.
+      </p>
+
+      <h2>Documentation</h2>
+      <ul>
+        <li><a href="https://github.com/project-trames/trames-ipad/tree/main/docs/guides" target="_blank" rel="noopener">Trames for iPad User Guides</a> (environments, Wayland &amp; Vulkan, Files sharing, memory management)</li>
+        <li><a href="https://github.com/project-trames/trames-ipad/issues" target="_blank" rel="noopener">iPad Issue Tracker</a></li>
+        <li><a href="../privacy/">Trames for iPad Privacy Policy</a></li>
+      </ul>
+
+      <h2>Security Vulnerabilities</h2>
+      <p>
+        Please do not open public issues for security vulnerabilities. Email <a href="mailto:project-trames@outlook.com">project-trames@outlook.com</a> directly or use GitHub&rsquo;s Private Vulnerability Reporting on <a href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">trames-ipad</a>.
+      </p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Project Trames &mdash; Trames for iPad.</div>
+      <div class="footer-links">
+        <a href="../../">Project Home</a>
+        <a href="../">iPad Home</a>
+        <a href="../privacy/">Privacy Policy</a>
+        <a href="../../support/">All Support</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

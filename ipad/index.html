@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Trames for iPad — Local Linux Workspace for iPadOS</title>
+  <meta name="description" content="Trames for iPad brings real Alpine and Debian Linux environments to iPadOS with floating windows, Wayland & Vulkan graphics, a built-in localhost browser, and native Files integration.">
+  <link rel="icon" type="image/png" href="../assets/trames-icon.png">
+  <link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="./">
+        <img src="../assets/trames-icon.png" alt="Trames for iPad icon">
+        <span>Trames for iPad</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="../">Project Home</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy</a>
+        <a href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="pill">iPadOS 17+ &bull; Apple Silicon Recommended</span>
+        <h1>A Real Local Linux Workspace on iPad</h1>
+        <p class="lead">
+          Run isolated Alpine Linux and Debian environments directly on your iPad with multi-tab terminals,
+          floating Wayland graphical windows, a built-in localhost web preview browser, and live iPadOS Files sharing.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">View on GitHub</a>
+          <a class="btn btn-secondary" href="support/">iPad Support &amp; FAQ</a>
+          <a class="btn btn-secondary" href="privacy/">iPad Privacy Policy</a>
+        </div>
+        <div class="hero-shot">
+          <img src="../assets/shot-multiwindow.png" alt="Trames for iPad multi-window floating terminal and built-in localhost browser">
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for iPadOS Workflows</h2>
+          <p>Native SwiftUI controls paired with the local Rust Linux runtime—no remote server or port forwarding required.</p>
+        </div>
+        <div class="feature-grid">
+          <div class="card">
+            <h3>Multi-Distro Environments</h3>
+            <p>Create and manage Alpine Linux and Debian environments with customizable CPU cores, memory limits, login user, and working directory.</p>
+          </div>
+          <div class="card">
+            <h3>Floating Windows &amp; Wayland GUI</h3>
+            <p>Detach terminals, browser tabs, and Wayland apps into resizable floating windows—with optional Apple GPU Vulkan acceleration.</p>
+          </div>
+          <div class="card">
+            <h3>Built-in Localhost Browser</h3>
+            <p>Automatically discovers listening TCP ports inside your active Linux environment to preview <code>127.0.0.1</code> web servers with one tap.</p>
+          </div>
+          <div class="card">
+            <h3>Native Files &amp; Share Sheet</h3>
+            <p>Read and write directly to <code>/mnt/iPad/Shared</code>, mount custom folders from the Files app, send files via Share Sheet, or browse rootfs in Files.</p>
+          </div>
+          <div class="card">
+            <h3>iPad Terminal Ergonomics</h3>
+            <p>Accessory key bar with Esc, Ctrl, Tab, F1–F8, arrow keys, and touch mouse-mode toggle—comfortable with or without a hardware keyboard.</p>
+          </div>
+          <div class="card">
+            <h3>Instant Theme &amp; Language Switch</h3>
+            <p>Switch interface appearance (Light, Dark, System) and app language (English, Simplified Chinese) live without restarting running sessions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="screenshots" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Screenshots</h2>
+          <p>Captured natively on iPad Pro 13-inch.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-item">
+            <img src="../assets/shot-multiwindow.png" alt="Floating terminal and built-in browser previewing localhost">
+            <figcaption class="gallery-caption">
+              <strong>Desktop-Style Floating Workspace</strong>
+              <span>Arrange terminals and local web previews side by side on your iPad screen.</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="../assets/shot-wayland.png" alt="Native Wayland GTK3 editor running beside Linux terminal">
+            <figcaption class="gallery-caption">
+              <strong>Native Wayland Graphical Windows</strong>
+              <span>Run Linux desktop GUI applications seamlessly alongside your shell sessions.</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="../assets/shot-environments.png" alt="Multi-distro environment configuration in Trames for iPad">
+            <figcaption class="gallery-caption">
+              <strong>Per-Environment Configuration</strong>
+              <span>Configure CPU cores, memory headroom, boot mode, login user, and shell per distribution.</span>
+            </figcaption>
+          </figure>
+          <figure class="gallery-item">
+            <img src="../assets/shot-files.png" alt="Files and Sharing configuration for /mnt/iPad/Shared">
+            <figcaption class="gallery-caption">
+              <strong>Live Shared Folders &amp; Files App Mounts</strong>
+              <span>Share files effortlessly between iPadOS apps and Linux with live read-write mounts.</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 Project Trames &mdash; Trames for iPad.</div>
+      <div class="footer-links">
+        <a href="../">Project Home</a>
+        <a href="support/">Support</a>
+        <a href="privacy/">Privacy Policy</a>
+        <a href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
