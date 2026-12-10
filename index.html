@@ -32,8 +32,8 @@
         <span class="pill">Open Source &bull; Local-First Linux Runtime</span>
         <h1>Run Real Linux Workspaces Anywhere</h1>
         <p class="lead">
-          Project Trames is an open-source, portable Linux runtime and workspace ecosystem powered by a shared Rust core.
-          Run isolated Alpine and Debian environments with native terminals, Wayland graphical windows, and local networking—directly on your hardware.
+          Project Trames is an open-source, portable userspace Linux runtime and workspace ecosystem powered by a shared Rust core for <code>aarch64</code> and <code>amd64</code>.
+          Run isolated Alpine and Debian environments, graphical Wayland/Vulkan applications, and OCI containers—directly on your hardware with no guest Linux kernel.
         </p>
         <div class="cta-row">
           <a class="btn btn-primary" href="ipad/">Explore Trames for iPad</a>
@@ -57,21 +57,39 @@
             <a class="card-link" href="ipad/">Open iPad Site &rarr;</a>
           </div>
           <div class="card">
-            <span class="card-tag">macOS</span>
+            <span class="card-tag">macOS · HVF</span>
             <h3>Trames for macOS</h3>
-            <p>Native macOS environment manager and CLI with local Linux environments, shared host folders, Wayland/Vulkan graphics, and bridge networking.</p>
+            <p>Native Apple Silicon environment manager and CLI with HVF execution, shared host folders, Metal/Wayland graphics, and bridge networking.</p>
             <a class="card-link" href="https://github.com/project-trames/trames-mac" target="_blank" rel="noopener">trames-mac &rarr;</a>
           </div>
           <div class="card">
-            <span class="card-tag">Linux</span>
+            <span class="card-tag">Windows · WHPX</span>
+            <h3>Trames for Windows</h3>
+            <p>Native <code>amd64</code> Linux workspace powered by Windows Hypervisor Platform, WinUI 3 launcher, Wayland desktop windows, and native Vulkan GPU acceleration.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-windows" target="_blank" rel="noopener">trames-windows &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Linux · KVM</span>
             <h3>Trames for Linux</h3>
-            <p>Portable Linux environments and unified CLI management on Linux hosts using the same manifest and runtime semantics.</p>
+            <p>Portable <code>aarch64</code> and <code>amd64</code> Linux environments powered by KVM with unified CLI management, native desktop windows, and Vulkan compute.</p>
             <a class="card-link" href="https://github.com/project-trames/trames-linux" target="_blank" rel="noopener">trames-linux &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">Android · JIT</span>
+            <h3>Trames for Android</h3>
+            <p>Non-root Android Linux workspace powered by the shared runtime and opt-in <code>aarch64</code> JIT with multi-tab terminals, browser, and document sharing.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-android" target="_blank" rel="noopener">trames-android &rarr;</a>
+          </div>
+          <div class="card">
+            <span class="card-tag">OCI Runtime · KVM</span>
+            <h3>trames-run</h3>
+            <p>Drop-in OCI container runtime (<code>runsc</code> alternative) for Docker, Podman, containerd, and Kubernetes built on KVM and the shared pure-Rust userspace kernel.</p>
+            <a class="card-link" href="https://github.com/project-trames/trames-run" target="_blank" rel="noopener">trames-run &rarr;</a>
           </div>
           <div class="card">
             <span class="card-tag">Shared Core</span>
             <h3>Trames Runtime &amp; CLI</h3>
-            <p>Modular Rust crates implementing the Linux compatibility layer, WAL-backed VFS storage, userspace networking, native graphics bridges, and CLI protocol.</p>
+            <p>Modular Rust crates implementing the userspace Linux kernel (<code>aarch64</code> &amp; <code>amd64</code>), VFS storage, userspace networking, graphics bridges, and shared CLI protocol.</p>
             <a class="card-link" href="https://github.com/project-trames/trames-runtime" target="_blank" rel="noopener">trames-runtime &rarr;</a>
           </div>
         </div>
