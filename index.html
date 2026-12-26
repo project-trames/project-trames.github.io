@@ -3,8 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Project Trames — Portable Rust Linux Runtime &amp; Systems Infrastructure</title>
-  <meta name="description" content="Project Trames builds a shared Rust Linux runtime for Hosted userspace and freestanding Guest VMs across macOS, Windows, Linux, iPadOS, Android, and rootless OCI containers, alongside standalone no_std crates bomalloc and trames-tcpip.">
+  <title>Project Trames — Shared Pure-Rust Linux Runtime &amp; Systems Tools</title>
+  <meta name="description" content="Project Trames runs unmodified aarch64 and amd64 Linux binaries—including systemd, native Docker, Firefox, Android userland, and rootless KVM OCI sandboxes—on one shared pure-Rust Linux kernel without booting a guest Linux kernel.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://project-trames.github.io/">
+  <meta property="og:title" content="Project Trames — Shared Pure-Rust Linux Runtime Without a Guest Linux Kernel">
+  <meta property="og:description" content="Run unmodified aarch64 &amp; amd64 Linux workspaces (systemd, Docker, Firefox), Android on macOS, rootless KVM OCI containers, and an in-browser Alpine 3.22 WebAssembly shell.">
+  <meta property="og:image" content="https://project-trames.github.io/assets/demo-macos-linux-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Project Trames — Shared Pure-Rust Linux Runtime">
+  <meta name="twitter:description" content="One pure-Rust Linux kernel across macOS, Windows, Linux, iPadOS, Android, KVM OCI containers, and WebAssembly.">
+  <meta name="twitter:image" content="https://project-trames.github.io/assets/demo-macos-linux-poster.jpg">
   <link rel="icon" type="image/png" href="assets/trames-icon.png">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -16,10 +25,12 @@
         <span>Project Trames</span>
       </a>
       <nav class="nav-links" aria-label="Primary">
+        <a href="#demos">Demos</a>
+        <a href="shell/">Web Shell</a>
         <a href="#products">Products</a>
-        <a href="#crates">Crates</a>
+        <a href="#runtime">Runtime</a>
         <a class="nav-hide-sm" href="#architecture">Architecture</a>
-        <a class="nav-hide-sm" href="#measurements">Measurements</a>
+        <a href="#crates">Crates</a>
         <a href="ipad/">iPad</a>
         <a href="support/">Support</a>
         <a href="privacy/">Privacy</a>
@@ -29,68 +40,152 @@
   </header>
 
   <main>
-    <section class="hero">
+    <!-- Hero + Centerpiece Video Stage -->
+    <section id="demos" class="hero">
       <div class="container">
-        <span class="pill">
-          <span class="pill-dot" aria-hidden="true"></span>
-          Open Source &bull; Rust Linux Runtime &bull; aarch64 &amp; amd64
-        </span>
-        <h1>
-          A Shared Rust Linux Runtime<br>
-          <span class="text-accent">for Workspaces &amp; Sandboxes</span>
-        </h1>
-        <p class="lead">
-          Project Trames separates Linux OS semantics from instruction execution. Unmodified
-          <code>aarch64</code> and <code>amd64</code> Linux binaries run against one shared Rust kernel—either
-          <strong>Hosted</strong> inside the sandbox process or linked into a freestanding <strong>Guest</strong> VM—without booting a guest Linux kernel.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#products">Browse Products</a>
-          <a class="btn btn-secondary" href="#crates">Standalone Crates</a>
-          <a class="btn btn-secondary" href="ipad/">Trames for iPad</a>
-          <a class="btn btn-secondary" href="https://github.com/project-trames" target="_blank" rel="noopener">GitHub</a>
+        <div class="hero-head">
+          <span class="pill">
+            <span class="pill-dot" aria-hidden="true"></span>
+            Open Source &bull; Rust Linux Runtime &bull; aarch64 &amp; amd64
+          </span>
+          <h1>
+            A Shared Rust Linux Runtime<br>
+            <span class="text-accent">Without a Guest Linux Kernel</span>
+          </h1>
+          <p class="lead">
+            Project Trames runs unmodified <code>aarch64</code> and <code>amd64</code> Linux binaries across macOS, Windows, Linux, iPadOS, Android, and rootless KVM OCI sandboxes—backed by one pure-Rust kernel that compiles for both <strong>Hosted</strong> userspace and freestanding <strong>Guest</strong> VMs.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#products">Products &amp; Releases</a>
+            <a class="btn btn-secondary" href="#architecture">How It Works</a>
+            <a class="btn btn-secondary" href="https://github.com/project-trames" target="_blank" rel="noopener">GitHub Organization</a>
+          </div>
+        </div>
+
+        <div class="demo-stage" aria-label="Live runtime demonstrations">
+          <div class="demo-topbar">
+            <div class="demo-tabs" role="tablist">
+              <button class="demo-tab active" type="button" role="tab" aria-selected="true" data-demo="linux-mac">
+                Linux on macOS <span class="tab-pill">Guest HVF</span>
+              </button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="android-mac">
+                Android on macOS <span class="tab-pill">Same Kernel</span>
+              </button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="wasm-alpine">
+                Alpine in Browser <span class="tab-pill">WebAssembly</span>
+              </button>
+              <button class="demo-tab" type="button" role="tab" aria-selected="false" data-demo="ipad">
+                iPadOS <span class="tab-pill">Non-JIT</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Pane 1: Linux Desktop on macOS -->
+          <div class="demo-pane active" data-demo-pane="linux-mac">
+            <div class="demo-media">
+              <video id="vid-linux-mac" controls playsinline preload="metadata" poster="assets/demo-macos-linux-poster.jpg">
+                <source src="assets/demo-macos-linux.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <button class="video-play-overlay" type="button" data-play-video="vid-linux-mac" aria-label="Play Linux Desktop on macOS demo">
+                <span class="play-icon">&#9654;</span>
+                <span>Play Demo (1:00)</span>
+              </button>
+            </div>
+            <div class="demo-caption">
+              <div class="demo-caption-text"><strong>Linux Desktop on Apple Silicon (1&times; real-time capture):</strong> Debian <code>systemd</code> on the embedded Rust Guest HVF kernel &rarr; native <code>docker run</code> launching <code>code-server</code> &rarr; unmodified Debian ARM64 Firefox over native Wayland with Zink/Vulkan WebGL Aquarium.</div>
+              <a class="card-link demo-caption-action" href="https://github.com/project-trames/trames-mac" target="_blank" rel="noopener">trames-mac &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Pane 2: Android on macOS -->
+          <div class="demo-pane" data-demo-pane="android-mac">
+            <div class="demo-media">
+              <video id="vid-android-mac" controls playsinline preload="metadata" poster="assets/demo-macos-android-poster.jpg">
+                <source src="assets/demo-macos-android.mp4" type="video/mp4">
+                Your browser does not support HTML5 video.
+              </video>
+              <button class="video-play-overlay" type="button" data-play-video="vid-android-mac" aria-label="Play Android on macOS demo">
+                <span class="play-icon">&#9654;</span>
+                <span>Play Demo (0:31)</span>
+              </button>
+            </div>
+            <div class="demo-caption">
+              <div class="demo-caption-text"><strong>Android on the Same Rust Kernel (1&times; real-time capture):</strong> Android 13 ARM64 running inside a native macOS window via Trames&rsquo;s Binder, <code>ashmem</code>, Wayland, and Vulkan implementation—browsing F-Droid, installing 2048, and launching it live.</div>
+              <a class="card-link demo-caption-action" href="https://github.com/project-trames/trames-mac" target="_blank" rel="noopener">trames-mac &rarr;</a>
+            </div>
+          </div>
+
+          <!-- Pane 3: Live Alpine 3.22.6 WebAssembly (Click-to-Load) -->
+          <div class="demo-pane" data-demo-pane="wasm-alpine">
+            <div class="demo-media demo-media-shell" id="wasm-shell-host">
+              <div class="shell-gate" id="wasm-shell-gate">
+                <span class="shell-gate-badge">Trimmed Trames Kernel · trames-interpreter · aarch64 WebAssembly</span>
+                <strong>Run Unmodified Alpine 3.22.6 (<code>aarch64</code>) Locally in Your Browser</strong>
+                <p>
+                  Boots the Alpine 3.22.6 <code>aarch64</code> minirootfs (<code>musl</code> dynamic linker, BusyBox, and standard CLI utilities) inside a Web Worker on a trimmed build of the Trames Rust kernel and <code>trames-interpreter</code> compiled to WebAssembly (~408 KiB WASM). Nothing is downloaded until you click load; zero network requests after startup.
+                </p>
+                <div class="shell-gate-actions">
+                  <button class="btn btn-primary" type="button" id="load-wasm-shell">Load Alpine 3.22 Shell (~4.3 MB)</button>
+                  <a class="btn btn-secondary" href="shell/" target="_blank" rel="noopener">Open Standalone Page &nearr;</a>
+                </div>
+                <div class="shell-gate-chips" aria-hidden="true">
+                  <span>uname -a</span>
+                  <span>cat /etc/os-release</span>
+                  <span>ldd /bin/busybox</span>
+                  <span>top</span>
+                  <span>sh ~/demo.sh</span>
+                </div>
+              </div>
+            </div>
+            <div class="demo-caption">
+              <div class="demo-caption-text"><strong>Trimmed Trames Kernel + <code>trames-interpreter</code>:</strong> Executes unmodified Alpine 3.22.6 <code>aarch64</code> binaries locally in WebAssembly (CLI syscall subset, no network or host FS; optional browser storage for <code>/home/demo</code>).</div>
+              <a class="card-link demo-caption-action" href="shell/" target="_blank" rel="noopener">Standalone Shell &nearr;</a>
+            </div>
+          </div>
+
+          <!-- Pane 4: iPadOS real screenshots -->
+          <div class="demo-pane" data-demo-pane="ipad">
+            <div class="demo-media demo-media-gallery">
+              <img id="ipad-stage-img" src="assets/shot-multiwindow.png" alt="Trames for iPad multi-window floating terminal and built-in localhost browser">
+              <button class="gallery-nav gallery-prev" type="button" id="ipad-prev" aria-label="Previous iPad screenshot">&#8249;</button>
+              <button class="gallery-nav gallery-next" type="button" id="ipad-next" aria-label="Next iPad screenshot">&#8250;</button>
+            </div>
+            <div class="demo-caption demo-caption-stacked">
+              <div id="ipad-stage-text" class="demo-caption-text"><strong>Trames for iPad:</strong> Floating terminals and built-in localhost preview browser on iPad Pro (non-JIT).</div>
+              <div class="ipad-thumbs" role="group" aria-label="iPad screenshots">
+                <button class="ipad-thumb-btn active" type="button" data-img="assets/shot-multiwindow.png" data-caption="Floating terminals and built-in localhost preview browser on iPad Pro (non-JIT).">Multi-Window</button>
+                <button class="ipad-thumb-btn" type="button" data-img="assets/shot-wayland.png" data-caption="Native Wayland GTK3 graphical app running beside a Linux shell.">Wayland GUI</button>
+                <button class="ipad-thumb-btn" type="button" data-img="assets/shot-environments.png" data-caption="Per-environment CPU, memory, boot mode, and distribution settings.">Environments</button>
+                <button class="ipad-thumb-btn" type="button" data-img="assets/shot-files.png" data-caption="Live &lt;code&gt;/mnt/iPad/Shared&lt;/code&gt; mount and iPadOS Files app integration.">Files Mount</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
+    <!-- Products Matrix (Grouped by Platform Role) -->
     <section id="products" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Products</span>
-          <h2>Workspaces &amp; Container Runtime</h2>
-          <p>Platform products built on the shared Linux runtime, environment manifest format, and host bridges.</p>
+          <h2>One Runtime Across Desktop, Mobile, and Containers</h2>
+          <p>All products share the same Rust Linux kernel, virtual filesystem, networking stack, and environment manifest format.</p>
         </div>
 
-        <div class="feature-grid">
-          <article class="card card-featured">
-            <div class="card-top">
-              <span class="card-tag">OCI Runtime · Linux KVM</span>
-              <span class="version-badge version-badge-live">v0.1.0</span>
-            </div>
-            <h3>trames-run</h3>
-            <p>Experimental rootless OCI v1.2 bundle runtime for <code>amd64</code> and <code>aarch64</code> Linux. Ships Hosted KVM and embedded Guest KVM in one static musl binary, requiring only <code>/dev/kvm</code> with <code>CapEff = 0</code>.</p>
-            <ul class="card-meta-list">
-              <li>Packaged with Docker and Podman entry points</li>
-              <li>OCI hooks, seccomp BPF, unified cgroup v2, and SQLite WAL support</li>
-              <li>Rootless <code>-p</code> port publishing and cross-backend L2 segments</li>
-            </ul>
-            <div class="card-footer-links">
-              <a class="card-link" href="https://github.com/project-trames/trames-run/releases/latest" target="_blank" rel="noopener">Release &rarr;</a>
-              <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-run" target="_blank" rel="noopener">Repository</a>
-            </div>
-          </article>
-
+        <div class="group-label">Desktop Workspaces (Hosted &amp; Guest Execution)</div>
+        <div class="grid-3">
           <article class="card">
             <div class="card-top">
               <span class="card-tag">macOS · HVF + Metal</span>
-              <span class="version-badge version-badge-live">v1.5.5</span>
+              <span class="version-badge">v1.5.5</span>
             </div>
             <h3>Trames for macOS</h3>
-            <p>Apple Silicon Linux workspace supporting Hosted and Guest HVF execution, native AppKit/Metal Wayland windows, Vulkan/Zink, CoreAudio, and hardware video decode.</p>
+            <p>Apple Silicon workspace supporting Hosted and Guest HVF, native AppKit/Metal Wayland windows, Vulkan/Zink, CoreAudio, and hardware video decode.</p>
             <ul class="card-meta-list">
-              <li>Native environment manager and <code>trames</code> CLI</li>
-              <li>Alpine, Debian (with optional systemd), and Android environments</li>
-              <li>Host directory mounts and virtual bridge networking</li>
+              <li>Alpine, Debian (optional systemd), and Android environments</li>
+              <li>Native GUI Manager and <code>trames</code> CLI</li>
             </ul>
             <div class="card-footer-links">
               <a class="card-link" href="https://github.com/project-trames/trames-mac/releases/latest" target="_blank" rel="noopener">Release &rarr;</a>
@@ -101,14 +196,13 @@
           <article class="card">
             <div class="card-top">
               <span class="card-tag">Windows · WHPX + WinUI 3</span>
-              <span class="version-badge version-badge-live">v0.1.0</span>
+              <span class="version-badge">v0.1.0</span>
             </div>
             <h3>Trames for Windows</h3>
-            <p><code>amd64</code> Linux workspace on Windows using Hosted and Guest WHPX, a WinUI 3 manager, Wayland/Vulkan desktop windows, and WinMM audio.</p>
+            <p><code>amd64</code> Linux workspace powered by Hosted and Guest WHPX, WinUI 3 launcher, native Wayland/Vulkan windows, and WinMM audio.</p>
             <ul class="card-meta-list">
               <li>Vulkan forwarding and Zink OpenGL/WebGL support</li>
-              <li>Automatic Guest CPU and memory template selection</li>
-              <li>Windows Terminal and Wayland desktop integration</li>
+              <li>Automatic Guest CPU/memory template sizing</li>
             </ul>
             <div class="card-footer-links">
               <a class="card-link" href="https://github.com/project-trames/trames-windows/releases/latest" target="_blank" rel="noopener">Release &rarr;</a>
@@ -119,137 +213,221 @@
           <article class="card">
             <div class="card-top">
               <span class="card-tag">Linux · KVM</span>
-              <span class="version-badge version-badge-live">v0.1.0</span>
+              <span class="version-badge">v0.1.0</span>
             </div>
             <h3>Trames for Linux</h3>
-            <p><code>aarch64</code> and <code>amd64</code> Linux environments powered by Hosted and Guest KVM for headless workloads, Wayland desktop windows, and Vulkan compute.</p>
+            <p><code>aarch64</code> and <code>amd64</code> Linux environments powered by Hosted and Guest KVM for headless workloads, desktop windows, and Vulkan compute.</p>
             <ul class="card-meta-list">
-              <li>Supports SMCCC and MMIO KVM transport paths</li>
+              <li>SMCCC and MMIO KVM transport paths</li>
               <li>Virtual Ethernet segments and port forwarding</li>
-              <li>Unified CLI lifecycle management</li>
             </ul>
             <div class="card-footer-links">
               <a class="card-link" href="https://github.com/project-trames/trames-linux/releases/latest" target="_blank" rel="noopener">Release &rarr;</a>
               <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-linux" target="_blank" rel="noopener">trames-linux</a>
             </div>
           </article>
+        </div>
 
+        <div class="group-label">Mobile Workspaces</div>
+        <div class="grid-2">
           <article class="card">
             <div class="card-top">
-              <span class="card-tag">iPadOS · Interpreter</span>
-              <span class="version-badge version-badge-live">v1.7.0</span>
+              <span class="card-tag">iPadOS · Non-JIT Interpreter</span>
+              <span class="version-badge">v1.7.0</span>
             </div>
             <h3>Trames for iPad</h3>
-            <p>Local SwiftUI Linux workspace for iPadOS powered by a non-JIT <code>aarch64</code> interpreter, floating Wayland/Vulkan windows, a built-in localhost browser, and Files app mounts.</p>
-            <ul class="card-meta-list">
-              <li>Read-write <code>/mnt/iPad/Shared</code> folder and Share Sheet imports</li>
-              <li>Multi-window terminals with hardware and touch key bars</li>
-              <li>Dedicated iPad support and privacy documentation</li>
-            </ul>
+            <p>Local SwiftUI Linux workspace for iPadOS with a non-JIT <code>aarch64</code> interpreter, floating Wayland/Vulkan windows, built-in localhost browser, and live <code>/mnt/iPad/Shared</code> Files mounts.</p>
             <div class="card-footer-links">
-              <a class="card-link" href="ipad/">Open iPad Site &rarr;</a>
+              <a class="card-link" href="https://testflight.apple.com/join/rcCPF4d9" target="_blank" rel="noopener">TestFlight &rarr;</a>
+              <a class="card-link card-link-muted" href="ipad/">iPad Site</a>
               <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-ipad" target="_blank" rel="noopener">trames-ipad</a>
             </div>
           </article>
 
           <article class="card">
             <div class="card-top">
-              <span class="card-tag">Android · JIT v2</span>
-              <span class="version-badge version-badge-live">v0.2.5</span>
+              <span class="card-tag">Android · Fastmem JIT v2</span>
+              <span class="version-badge">v0.2.5</span>
             </div>
             <h3>Trames for Android</h3>
-            <p>Non-root Android Linux workspace built on the shared runtime and Fastmem <code>aarch64</code> JIT (<code>trames-jit-v2</code>), supporting 4 KiB/16 KiB pages, SELinux W^X, and BTI.</p>
-            <ul class="card-meta-list">
-              <li>Runs inside an ordinary unprivileged App UID sandbox</li>
-              <li>Multi-tab terminals, localhost browser, and document sharing</li>
-              <li>Shared Alpine and Debian environment profiles</li>
-            </ul>
+            <p>Non-root Android Linux workspace powered by the shared runtime and isomorphic Fastmem <code>aarch64</code> JIT (<code>trames-jit-v2</code>), supporting 4 KiB/16 KiB pages, SELinux W^X, and BTI.</p>
             <div class="card-footer-links">
               <a class="card-link" href="https://github.com/project-trames/trames-android/releases/latest" target="_blank" rel="noopener">Release &rarr;</a>
               <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-android" target="_blank" rel="noopener">trames-android</a>
             </div>
           </article>
         </div>
+
+        <div class="group-label">Rootless OCI Container Runtime (Linux KVM)</div>
+        <div class="oci-panel">
+          <div class="oci-info">
+            <div class="card-top">
+              <span class="card-tag">OCI v1.2 · Experimental</span>
+              <span class="version-badge">v0.1.0</span>
+            </div>
+            <h3 style="margin: 0 0 8px; font-size: 20px;">trames-run</h3>
+            <p style="margin: 0; color: var(--text-muted); font-size: 14.5px;">
+              Single static musl binary for <code>amd64</code> and <code>aarch64</code> bundling both <strong>Hosted KVM</strong> and embedded <strong>Guest KVM</strong>. Runs as an ordinary user with <code>CapEff = 0</code>—requiring only <code>/dev/kvm</code>, with no privileged daemon, host userns helpers, host bridge, or host cgroup write permissions.
+            </p>
+            <ul class="card-meta-list">
+              <li>Packaged with <code>trames-run</code> (Hosted) &amp; <code>trames-run-guest</code> (Guest) for Docker and Podman</li>
+              <li>OCI hooks, seccomp BPF, unified cgroup v2, SQLite WAL handoff, and PPID-0 exec reaping</li>
+              <li>Rootless <code>-p</code> port publishing and cross-backend L2 segments (<code>--segment</code> + <code>.trames</code> DNS)</li>
+            </ul>
+            <div class="card-footer-links">
+              <a class="card-link" href="https://github.com/project-trames/trames-run/releases/latest" target="_blank" rel="noopener">Download Static Archives &rarr;</a>
+              <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-run" target="_blank" rel="noopener">trames-run</a>
+            </div>
+          </div>
+
+          <div class="terminal-box" aria-label="trames-run example session">
+            <div class="terminal-head">
+              <span>linux-kvm · uid 502 · CapEff=0</span>
+              <button class="copy-btn" type="button" data-copy="trames-run doctor && trames-run spec --bundle bundle && trames-run run --backend guest --cpus 2 --bundle bundle demo">Copy</button>
+            </div>
+            <pre><span class="t-comment"># Preflight host prerequisites (no root, no daemon)</span>
+<span class="t-prompt">$</span> trames-run doctor
+<span class="t-ok">ok</span>  kvm=api12  page_size=4096  uid=502  guest_image=64cpu/4096MiB
+
+<span class="t-comment"># Run the same OCI bundle on Hosted or embedded Guest KVM</span>
+<span class="t-prompt">$</span> trames-run spec --bundle bundle
+<span class="t-prompt">$</span> trames-run run --bundle bundle demo
+<span class="t-prompt">$</span> trames-run run --backend guest --cpus 2 --bundle bundle demo
+
+<span class="t-comment"># Or register both backends side-by-side in Docker / Podman</span>
+<span class="t-prompt">$</span> docker run --rm --runtime=trames --network=none alpine uname -m
+<span class="t-prompt">$</span> docker run --rm --runtime=trames-guest --network=none alpine uname -m</pre>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="crates" class="section">
+    <!-- Core Runtime Showcase -->
+    <section id="runtime" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Standalone Libraries</span>
-          <h2>Reusable <code>#![no_std]</code> Rust Crates</h2>
-          <p>Zero-dependency components developed alongside Trames and published independently on crates.io under MIT / Apache-2.0 dual licenses.</p>
+          <span class="section-eyebrow">Core Kernel · trames-runtime</span>
+          <h2>Inside the Shared Pure-Rust Linux Kernel</h2>
+          <p>
+            Every Trames product—from macOS and Windows desktops to iPadOS, Android, WebAssembly, and rootless OCI containers—is powered by <code>trames-runtime</code>: one modular Rust implementation of Linux OS semantics decoupled from CPU execution.
+          </p>
         </div>
 
-        <div class="bento-grid">
-          <article class="card card-featured">
+        <div class="runtime-metrics" aria-label="Runtime compatibility highlights">
+          <div class="rt-stat">
+            <strong>13,965 · 14,069</strong>
+            <span>gVisor syscall passes — ARM64: 13,965/13,965 native-passing (HVF &amp; interpreter) · AMD64 KVM: 14,069 default (99.91% of 13,764 native oracle)</span>
+          </div>
+          <div class="rt-stat">
+            <strong>5 Backends</strong>
+            <span>HVF · KVM (arm64/amd64) · WHPX · Fastmem JIT v2 · Non-JIT Interpreter</span>
+          </div>
+          <div class="rt-stat">
+            <strong>Hosted + Guest</strong>
+            <span>Same Rust kernel compiles for in-process sandboxes and freestanding <code>#![no_std]</code> VM images</span>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
             <div class="card-top">
-              <span class="card-tag">Allocator · MIT OR Apache-2.0</span>
-              <span class="version-badge version-badge-live">v0.4.1</span>
+              <span class="card-tag">Syscalls &amp; Tasks</span>
+              <span class="version-badge">gVisor Audited</span>
             </div>
-            <h3>bomalloc</h3>
-            <p>Ownership-aware concurrent memory allocator in pure Rust. Combines a zero-dependency <code>#![no_std]</code> core (<code>bomalloc-core</code>) with a hosted <code>#[global_allocator]</code> and versioned C ABI for macOS, Linux, and Windows.</p>
+            <h3>Linux ABI Compatibility</h3>
+            <p>Implements POSIX task/thread lifecycle, signals, <code>clone</code>/<code>fork</code>/<code>exec</code>, <code>futex</code>/<code>futex2</code>, <code>pidfd</code>, <code>ptrace</code>, keyrings, POSIX timers, software <code>perf</code> events, and PTY job control for both <code>aarch64</code> and <code>amd64</code>.</p>
             <ul class="card-meta-list">
-              <li>O(1) 2 MiB segment lookup across 128 MiB to 1 TiB address spans</li>
-              <li>Atomic bitmap cross-thread returns without touching freed payloads</li>
-              <li>Exact-quota arenas and 4 KiB page runs without a bootstrap heap</li>
+              <li>ARM64: 13,965/13,965 native-passing cases matched (14,530-case suite, HVF &amp; interpreter)</li>
+              <li>AMD64: 14,069 default / 14,075 compat passes across 14,606-case KVM suite (99.91% of 13,764 native oracle)</li>
             </ul>
-            <div class="install-cmd">
-              <div><span class="prompt">$</span><span>cargo add bomalloc</span></div>
-              <button class="copy-btn" type="button" data-copy="cargo add bomalloc">Copy</button>
-            </div>
-            <div class="card-footer-links">
-              <a class="card-link" href="https://crates.io/crates/bomalloc" target="_blank" rel="noopener">crates.io &rarr;</a>
-              <a class="card-link card-link-muted" href="https://docs.rs/bomalloc" target="_blank" rel="noopener">docs.rs</a>
-              <a class="card-link card-link-muted" href="https://github.com/project-trames/bomalloc" target="_blank" rel="noopener">GitHub</a>
-            </div>
           </article>
 
-          <article class="card card-featured">
+          <article class="card">
             <div class="card-top">
-              <span class="card-tag">TCP/IP Stack · Apache-2.0 OR MIT</span>
-              <span class="version-badge version-badge-live">v0.1.1</span>
+              <span class="card-tag">Init &amp; Containers</span>
+              <span class="card-tag">Docker · systemd</span>
             </div>
-            <h3>trames-tcpip</h3>
-            <p>Caller-driven, zero-dependency <code>#![no_std]</code> and <code>#![forbid(unsafe_code)]</code> TCP/IP stack for virtual networks, TUN links, and freestanding kernels. Opens no host sockets and spawns no threads.</p>
+            <h3>cgroups v2, systemd &amp; Native Docker</h3>
+            <p>Full container and init primitives implemented inside the Rust kernel: unified <code>cgroup v2</code> (including device eBPF filters), Linux namespaces, <code>seccomp</code> BPF, <code>overlayfs</code>, <code>tmpfs</code>, FUSE, and <code>/proc</code>/<code>/sys</code>/<code>/dev</code>.</p>
             <ul class="card-meta-list">
-              <li>IPv4/IPv6, TCP (SACK, Reno/CUBIC, TIME_WAIT reuse), UDP, ICMP, and raw IP</li>
-              <li><code>Forwarder</code> flow admission plus opt-in <code>VirtualTcp</code> and 64 KiB GSO</li>
-              <li>Event-driven polling with zero periodic timers while idle</li>
+              <li>Boots full Debian <code>systemd</code> environments</li>
+              <li>Runs full upstream Docker (<code>dockerd</code> / <code>containerd</code> / <code>runc</code>) directly inside Trames</li>
             </ul>
-            <div class="install-cmd">
-              <div><span class="prompt">$</span><span>cargo add trames-tcpip-core</span></div>
-              <button class="copy-btn" type="button" data-copy="cargo add trames-tcpip-core">Copy</button>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">Android Userland</span>
+              <span class="card-tag">Binder · ashmem</span>
             </div>
-            <div class="card-footer-links">
-              <a class="card-link" href="https://crates.io/crates/trames-tcpip-core" target="_blank" rel="noopener">crates.io &rarr;</a>
-              <a class="card-link card-link-muted" href="https://docs.rs/trames-tcpip-core" target="_blank" rel="noopener">docs.rs</a>
-              <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-tcpip" target="_blank" rel="noopener">GitHub</a>
+            <h3>Android on the Same Kernel</h3>
+            <p>Implements Android-specific IPC and shared memory directly alongside standard Linux subsystems—allowing Android 13 <code>aarch64</code> userland to boot on macOS without a separate Linux kernel.</p>
+            <ul class="card-meta-list">
+              <li>Native Binder IPC transactions and <code>ashmem</code> / <code>memfd</code></li>
+              <li>Shares the same Wayland, Vulkan, and audio bridges as Linux guests</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">Graphics &amp; Media</span>
+              <span class="card-tag">Wayland · Vulkan</span>
             </div>
+            <h3>GPU Forwarding, Video &amp; Audio</h3>
+            <p>Maps Linux desktop apps straight onto native host windows and accelerators—running Firefox, GTK/Qt apps, OpenGL/WebGL, and hardware-decoded video across desktop and mobile hosts.</p>
+            <ul class="card-meta-list">
+              <li>Built-in Wayland compositor services and Vulkan ICD / Zink forwarding</li>
+              <li>VA-API hardware video decode plus CoreAudio, WinMM, and ALSA pipelines</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">Memory, VFS &amp; Net</span>
+              <span class="card-tag">io_uring · epoll</span>
+            </div>
+            <h3>MM, Storage &amp; Userspace Net</h3>
+            <p>48-bit guest address spaces, ELF64 loading, COW <code>mmap</code>/<code>mprotect</code>, sparse <code>PROT_NONE</code> reservations, <code>io_uring</code>, <code>epoll</code>, <code>inotify</code>, persistent private stores, and live <code>hostfs</code> mounts.</p>
+            <ul class="card-meta-list">
+              <li>Hardware page-table sync and 2 MiB block reclamation via <code>bomalloc</code></li>
+              <li>Isolated virtual Ethernet, NAT/netfilter, DNS, and <code>trames-tcpip</code></li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">CPU Engines</span>
+              <span class="card-tag">JIT v2 · Interp</span>
+            </div>
+            <h3>Pluggable Execution Backends</h3>
+            <p>Clean <code>trames-engine</code> / <code>trames-execution</code> contracts separate OS semantics from instruction execution—scaling from hardware virtualization down to non-JIT sandboxes and WebAssembly.</p>
+            <ul class="card-meta-list">
+              <li>Hardware: Apple HVF, Linux KVM (<code>arm64</code>/<code>amd64</code>), Windows WHPX</li>
+              <li>Software: Fastmem <code>trames-jit-v2</code> (Android) &amp; <code>trames-interpreter</code> (iPadOS / WASM)</li>
+            </ul>
           </article>
         </div>
 
         <div class="core-strip">
-          <div>
-            <h3>Shared Runtime &amp; CLI</h3>
-            <p>
-              <code>trames-runtime</code> contains the shared Rust Linux kernel (syscalls, VFS, memory, networking, Wayland/Vulkan/audio/video bridges, interpreter, and <code>trames-jit-v2</code>);
-              <code>trames-cli</code> provides the shared CLI parser, raw PTY relay, and session/exec protocol clients.
-            </p>
-          </div>
+          <p>
+            <strong>Explore the Core Workspace:</strong> <code>trames-runtime</code> (GPL-3.0-or-later) contains the kernel, VFS, memory, networking, media bridges, interpreter, and <code>trames-jit-v2</code>; <code>trames-cli</code> ships the unified CLI and framed PTY/exec clients.
+          </p>
           <div class="card-footer-links" style="padding-top: 0;">
             <a class="card-link" href="https://github.com/project-trames/trames-runtime" target="_blank" rel="noopener">trames-runtime &rarr;</a>
+            <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-runtime/blob/main/docs/validation/gvisor-full-20261123.md" target="_blank" rel="noopener">ARM64 gVisor</a>
+            <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-runtime/blob/main/docs/validation/amd64-gvisor-fixtures-20261205.md" target="_blank" rel="noopener">AMD64 gVisor</a>
             <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-cli" target="_blank" rel="noopener">trames-cli</a>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- Architecture & Positioning -->
     <section id="architecture" class="section section-subtle">
       <div class="container">
         <div class="section-header">
           <span class="section-eyebrow">Architecture</span>
-          <h2>Hosted &amp; Guest Execution Models</h2>
+          <h2>Hosted &amp; Freestanding Guest Execution</h2>
           <p>The same Rust kernel codebase compiles for both host userspace and freestanding VM execution.</p>
         </div>
 
@@ -264,9 +442,9 @@
               <div class="arch-layer">
                 <div class="arch-layer-title">
                   <span>Linux Userland (aarch64 / amd64)</span>
-                  <span class="arch-layer-tag">Alpine · Debian · OCI</span>
+                  <span class="arch-layer-tag">Alpine · Debian · Android · OCI</span>
                 </div>
-                <div class="arch-layer-desc">Shells, toolchains, Wayland/Vulkan apps, SQLite, Python, container engines</div>
+                <div class="arch-layer-desc">Shells, compilers, Firefox/Wayland apps, SQLite, Python, container workloads</div>
               </div>
               <div class="arch-arrow">&darr; HVF · KVM · WHPX · JIT v2 · Interpreter &darr;</div>
               <div class="arch-layer arch-layer-highlight">
@@ -287,12 +465,11 @@
             </div>
             <div class="arch-notes">
               <h3>Hosted Execution</h3>
-              <p>Guest instructions run on the host CPU engine while syscalls and faults are handled by the shared Rust kernel inside the sandbox process.</p>
+              <p>Guest instructions run on the host CPU engine while syscalls and page faults are handled by the shared Rust kernel inside the sandbox process.</p>
               <ul class="card-meta-list">
-                <li>Lower per-instance memory footprint (4.3–5.0 MiB/server across 16 KVM services)</li>
+                <li>4.3–5.0 MiB/server across 16 concurrent KVM services</li>
                 <li>Reclaims freed 2 MiB blocks via <code>MADV_DONTNEED</code></li>
-                <li>Uses host sockets for standard root-namespace outbound traffic</li>
-                <li>Default backend across desktop, mobile, and <code>trames-run</code></li>
+                <li>Uses host sockets directly for standard outbound traffic</li>
               </ul>
             </div>
           </div>
@@ -305,11 +482,11 @@
                   <span class="arch-layer-tag">Up to 64 vCPUs · 4 GiB+</span>
                 </div>
                 <div class="arch-layer-desc">
-                  Linux Userland &nbsp;&rarr;&nbsp; Embedded <code>#![no_std]</code> Rust Kernel<br>
+                  Linux Userland &rarr; Embedded <code>#![no_std]</code> Rust Kernel<br>
                   In-VM scheduling, page tables, VFS, cgroups, <code>trames-tcpip</code> &amp; <code>bomalloc-core</code>
                 </div>
               </div>
-              <div class="arch-arrow">&darr; virtio &amp; shared-memory device queues (64 KiB GSO batches) &darr;</div>
+              <div class="arch-arrow">&darr; virtio &amp; shared-memory device queues (64 KiB GSO / disk lanes) &darr;</div>
               <div class="arch-layer arch-layer-highlight">
                 <div class="arch-layer-title">
                   <span>Unprivileged Host Monitor</span>
@@ -323,30 +500,114 @@
                   <span>Host OS (macOS / Windows / Linux)</span>
                   <span class="arch-layer-tag">No Guest Linux Kernel</span>
                 </div>
-                <div class="arch-layer-desc">Freestanding Rust kernel image embedded in the runtime binary</div>
+                <div class="arch-layer-desc">Freestanding Rust kernel image embedded directly in the runtime executable</div>
               </div>
             </div>
             <div class="arch-notes">
               <h3>Guest Execution</h3>
-              <p>Links the same <code>#![no_std]</code> Rust kernel into a freestanding VM image. Scheduling, page faults, and TCP/IP execute inside the guest; only granted I/O rings cross to the monitor.</p>
+              <p>Links the same <code>#![no_std]</code> Rust kernel into a freestanding VM image. Scheduling, page faults, and TCP/IP execute inside the VM; only granted I/O rings cross to the monitor.</p>
               <ul class="card-meta-list">
-                <li>21.6–26.1 MiB/VM across 16 concurrent KVM OCI servers</li>
-                <li>Zero idle timer exits; supports cross-backend L2 segments</li>
+                <li>21.6–26.1 MiB/VM across 16 concurrent KVM services</li>
+                <li>Zero idle timer exits; cross-backend L2 segments</li>
                 <li>Available on macOS (HVF), Windows (WHPX), and Linux (KVM)</li>
-                <li>Embedded directly inside the <code>trames-run</code> binary</li>
               </ul>
             </div>
           </div>
         </div>
+
+        <div class="table-wrap" style="margin-top: 20px;">
+          <table class="bench-table">
+            <thead>
+              <tr>
+                <th>How Trames Compares</th>
+                <th>Key Architectural Difference</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>vs. Linux VMs</strong> (QEMU / Lima / WSL2 / Kata)</td>
+                <td class="muted">No separate Linux kernel or initrd to boot; one small Rust kernel runs either in-process (Hosted) or embedded inside the VM (Guest) with shared display/audio/file bridges.</td>
+              </tr>
+              <tr>
+                <td><strong>vs. gVisor</strong> (<code>runsc</code>)</td>
+                <td class="muted">Written in Rust with no GC runtime, supports freestanding Guest VMs and mobile hosts (iPadOS/Android) alongside Linux KVM; gVisor has broader long-tail Linux syscall &amp; multi-tenant hardening maturity today.</td>
+              </tr>
+              <tr>
+                <td><strong>vs. Native Containers</strong> (<code>runc</code> / <code>crun</code>)</td>
+                <td class="muted">Does not share the host Linux kernel and requires no host root, userns helpers, bridge, or cgroup delegation—only <code>/dev/kvm</code>. Native containers remain lighter (~1–3 MiB) when sharing the host kernel is acceptable.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
 
-    <section id="measurements" class="section">
+    <!-- Standalone Crates -->
+    <section id="crates" class="section">
       <div class="container">
         <div class="section-header">
-          <span class="section-eyebrow">Validation</span>
-          <h2>Selected Measurements</h2>
-          <p>Short-run reference figures from project validation reports. Raw CSVs, reproduction commands, and known limitations are published in each repository.</p>
+          <span class="section-eyebrow">Standalone Rust Crates</span>
+          <h2>Zero-Dependency <code>#![no_std]</code> Building Blocks</h2>
+          <p>To solve sparse virtual memory and virtual networking inside Trames, two subsystems were extracted as independent MIT / Apache-2.0 crates on crates.io.</p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">Allocator · MIT OR Apache-2.0</span>
+              <span class="version-badge">v0.4.1</span>
+            </div>
+            <h3>bomalloc</h3>
+            <p>Ownership-aware concurrent memory allocator in pure Rust. Combines a zero-dependency <code>#![no_std]</code> core (<code>bomalloc-core</code>) with a hosted <code>#[global_allocator]</code> and versioned C ABI for macOS, Linux, and Windows.</p>
+            <ul class="card-meta-list">
+              <li>O(1) 2 MiB segment lookup invariant from 128 MiB to 1 TiB spans</li>
+              <li>Non-intrusive atomic bitmap returns; Loom-verified concurrency protocol</li>
+              <li>Lowest median in 28–30/46 benchmark cases on macOS &amp; Windows (20/46 on Linux)</li>
+            </ul>
+            <div class="install-cmd">
+              <div><span class="prompt">$</span><span>cargo add bomalloc</span></div>
+              <button class="copy-btn" type="button" data-copy="cargo add bomalloc">Copy</button>
+            </div>
+            <div class="card-footer-links">
+              <a class="card-link" href="https://crates.io/crates/bomalloc" target="_blank" rel="noopener">crates.io &rarr;</a>
+              <a class="card-link card-link-muted" href="https://docs.rs/bomalloc" target="_blank" rel="noopener">docs.rs</a>
+              <a class="card-link card-link-muted" href="https://github.com/project-trames/bomalloc" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-top">
+              <span class="card-tag">TCP/IP Stack · Apache-2.0 OR MIT</span>
+              <span class="version-badge">v0.1.1</span>
+            </div>
+            <h3>trames-tcpip</h3>
+            <p>Caller-driven, zero-dependency <code>#![no_std]</code> and <code>#![forbid(unsafe_code)]</code> TCP/IP stack for virtual networks, TUN links, and freestanding kernels. Opens no host sockets and spawns no threads.</p>
+            <ul class="card-meta-list">
+              <li>IPv4/IPv6, TCP (SACK, Reno/CUBIC, TIME_WAIT reuse), UDP, ICMP, and raw IP</li>
+              <li><code>Forwarder</code> flow admission plus opt-in <code>VirtualTcp</code> and 64 KiB GSO</li>
+              <li>3,562/3,652 gVisor ARM64 socket tests pass; zero idle timers</li>
+            </ul>
+            <div class="install-cmd">
+              <div><span class="prompt">$</span><span>cargo add trames-tcpip-core</span></div>
+              <button class="copy-btn" type="button" data-copy="cargo add trames-tcpip-core">Copy</button>
+            </div>
+            <div class="card-footer-links">
+              <a class="card-link" href="https://crates.io/crates/trames-tcpip-core" target="_blank" rel="noopener">crates.io &rarr;</a>
+              <a class="card-link card-link-muted" href="https://docs.rs/trames-tcpip-core" target="_blank" rel="noopener">docs.rs</a>
+              <a class="card-link card-link-muted" href="https://github.com/project-trames/trames-tcpip" target="_blank" rel="noopener">GitHub</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Measurements & Current Scope -->
+    <section id="measurements" class="section section-subtle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Validation &amp; Scope</span>
+          <h2>Selected Measurements &amp; Known Limitations</h2>
+          <p>Short-run figures from repository validation reports alongside explicit current boundaries. Raw CSVs and reproduction commands live in each repository.</p>
         </div>
 
         <div class="table-wrap">
@@ -355,14 +616,19 @@
               <tr>
                 <th>Component &amp; Workload</th>
                 <th>Result</th>
-                <th>Context &amp; Notes</th>
+                <th>Context &amp; Caveats</th>
               </tr>
             </thead>
             <tbody>
               <tr>
+                <td><strong>trames-runtime</strong> · Upstream gVisor syscall suites (<code>aarch64</code> &amp; <code>amd64</code>)</td>
+                <td class="num">13,965 / 14,069</td>
+                <td class="muted">ARM64 matched 13,965/13,965 native-passing (0 gap, HVF &amp; interpreter); AMD64 KVM reached 14,069 default / 14,075 compat passes (99.91% of 13,764 native oracle)</td>
+              </tr>
+              <tr>
                 <td><strong>trames-run</strong> · 16 concurrent HTTP+UDP KVM servers (aarch64 / amd64)</td>
                 <td class="num">4.3 / 5.0 MiB</td>
-                <td class="muted">Per Hosted sandbox PSS; Guest VM averages 21.6 / 26.1 MiB; 512 execs leave 0 zombies</td>
+                <td class="muted">Per Hosted sandbox PSS; Guest averages 21.6 / 26.1 MiB; 512 execs leave 0 zombies</td>
               </tr>
               <tr>
                 <td><strong>trames-tcpip</strong> · Internal Ethernet TCP (1 / 4 / 8 streams, M6)</td>
@@ -375,42 +641,31 @@
                 <td class="muted">+378.4% vs previous <code>smoltcp</code> backend; 64 B internal TCP RTT P50/P99: 2.23 / 3.88 µs</td>
               </tr>
               <tr>
-                <td><strong>Guest VM</strong> · 2-vCPU Alpine <code>iperf3</code> (HVF M6 / WHPX 12700K)</td>
-                <td class="num">19.8 / 16.4 Gbit/s</td>
-                <td class="muted">In-guest <code>eth0</code> 4-stream; Guest &rarr; Host 7.93 / 4.63 Gbit/s (Host &rarr; Guest 4-stream does not scale yet)</td>
+                <td><strong>Guest VM</strong> · 2-vCPU Alpine <code>iperf3</code> &amp; 96 MiB HTTP &rarr; <code>/tmp</code></td>
+                <td class="num">19.8 Gbit/s · 321 / 118 MiB/s</td>
+                <td class="muted">HVF <code>eth0</code> 4-stream; Mac/Win disk write via 64 KiB lanes; Host &rarr; Guest 4-stream net does not scale yet</td>
               </tr>
               <tr>
                 <td><strong>bomalloc</strong> · 4-thread mixed 8 B–64 KiB (macOS M6 / Windows 12700K)</td>
                 <td class="num">1.83 / 2.45 ns/op</td>
-                <td class="muted">Lowest median in 28–30/46 cases on macOS &amp; Windows; <code>tree</code> and Linux <code>p99.9</code> trail specialized peers</td>
+                <td class="muted">Lowest median in 28–30/46 cases on macOS &amp; Windows and 20/46 on Linux (6-way suite vs <code>mimalloc</code>, <code>jemalloc</code>, <code>snmalloc</code>, <code>rpmalloc</code> &amp; system)</td>
               </tr>
             </tbody>
           </table>
         </div>
-        <p class="bench-footnote">
-          Validation records include both improvements and weak cases; figures above are scoped to their documented machines and workloads.
-        </p>
-      </div>
-    </section>
 
-    <section id="principles" class="section section-subtle">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-eyebrow">Governance</span>
-          <h2>Project Principles</h2>
-        </div>
-        <div class="feature-grid">
-          <div class="card">
-            <h3>Local-First &amp; Private</h3>
-            <p>Environments, files, and configurations remain on your device without user accounts, developer analytics, or ads. See our per-product <a href="privacy/">privacy policies</a>.</p>
+        <div class="limits-grid">
+          <div class="limit-card">
+            <h4>Trusted Workloads Only (<code>trames-run</code>)</h4>
+            <p>Host file grants and sandbox restrictions have not yet been audited for hostile multi-tenant isolation. Named AppArmor, CNI bridge networking, Kubernetes Pods, and GPU grants are not yet wired.</p>
           </div>
-          <div class="card">
-            <h3>Reproducible Validation</h3>
-            <p>Performance and compatibility reports retain raw data, exact source hashes, test commands, and explicit scope boundaries.</p>
+          <div class="limit-card">
+            <h4>Early-Stage Protocol Scope (<code>trames-tcpip</code>)</h4>
+            <p>Supports Reno and CUBIC (no BBR or pacing yet). Standalone IPv6 reassembly expects the fragment header directly after the base header. Long-haul public-Internet soak testing is ongoing.</p>
           </div>
-          <div class="card">
-            <h3>Open Source &amp; ARCP</h3>
-            <p>Products and runtime are licensed under GPL-3.0-or-later; standalone crates under MIT / Apache-2.0. Contributions follow <a href="https://github.com/project-trames/.github/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">good-faith ARCP compliance</a>.</p>
+          <div class="limit-card">
+            <h4>Mobile JIT &amp; Platform Parity</h4>
+            <p>Android <code>trames-jit-v2</code> hits <code>1.28×</code> native <code>gzip</code> on Linux and <code>1.58×</code> on physical Android, while full multicore Geekbench scaling remains under active optimization.</p>
           </div>
         </div>
       </div>
@@ -419,7 +674,7 @@
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <div>&copy; 2026 Project Trames.</div>
+      <div>&copy; 2026 Project Trames. GPL-3.0-or-later (runtime/apps) &bull; MIT / Apache-2.0 (standalone crates).</div>
       <div class="footer-links">
         <a href="ipad/">iPad</a>
         <a href="support/">Support</a>
@@ -432,6 +687,57 @@
   </footer>
 
   <script>
+    document.querySelectorAll('.demo-tab').forEach(function (tab) {
+      tab.addEventListener('click', function () {
+        var id = tab.getAttribute('data-demo');
+        document.querySelectorAll('.demo-tab').forEach(function (t) {
+          var active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', active ? 'true' : 'false');
+        });
+        document.querySelectorAll('.demo-pane').forEach(function (p) {
+          var isMatch = p.getAttribute('data-demo-pane') === id;
+          p.classList.toggle('active', isMatch);
+          if (!isMatch) {
+            p.querySelectorAll('video').forEach(function (v) { v.pause(); });
+          }
+        });
+      });
+    });
+
+    document.querySelectorAll('[data-play-video]').forEach(function (btn) {
+      var video = document.getElementById(btn.getAttribute('data-play-video'));
+      if (!video) return;
+      btn.addEventListener('click', function () {
+        btn.classList.add('is-hidden');
+        video.play();
+      });
+      video.addEventListener('play', function () {
+        btn.classList.add('is-hidden');
+      });
+    });
+
+    var ipadBtns = Array.prototype.slice.call(document.querySelectorAll('.ipad-thumb-btn'));
+    var ipadIdx = 0;
+    function setIpadSlide(idx) {
+      if (!ipadBtns.length) return;
+      ipadIdx = (idx + ipadBtns.length) % ipadBtns.length;
+      var btn = ipadBtns[ipadIdx];
+      ipadBtns.forEach(function (b, i) {
+        b.classList.toggle('active', i === ipadIdx);
+      });
+      document.getElementById('ipad-stage-img').src = btn.getAttribute('data-img');
+      document.getElementById('ipad-stage-text').innerHTML =
+        '<strong>Trames for iPad:</strong> ' + btn.getAttribute('data-caption');
+    }
+    ipadBtns.forEach(function (btn, i) {
+      btn.addEventListener('click', function () { setIpadSlide(i); });
+    });
+    var ipadPrev = document.getElementById('ipad-prev');
+    var ipadNext = document.getElementById('ipad-next');
+    if (ipadPrev) ipadPrev.addEventListener('click', function () { setIpadSlide(ipadIdx - 1); });
+    if (ipadNext) ipadNext.addEventListener('click', function () { setIpadSlide(ipadIdx + 1); });
+
     document.querySelectorAll('.arch-tab').forEach(function (tab) {
       tab.addEventListener('click', function () {
         var target = tab.getAttribute('data-arch');
@@ -457,6 +763,21 @@
         });
       });
     });
+
+    var loadShellBtn = document.getElementById('load-wasm-shell');
+    if (loadShellBtn) {
+      loadShellBtn.addEventListener('click', function () {
+        var host = document.getElementById('wasm-shell-host');
+        if (!host || host.querySelector('iframe')) return;
+        var iframe = document.createElement('iframe');
+        iframe.className = 'shell-iframe';
+        iframe.src = 'shell/index.html?embed=1';
+        iframe.title = 'Trames Web Shell — Alpine 3.22.6 (aarch64)';
+        iframe.setAttribute('allow', 'fullscreen');
+        host.innerHTML = '';
+        host.appendChild(iframe);
+      });
+    }
   </script>
 </body>
 </html>
