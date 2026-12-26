@@ -29,6 +29,11 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: rgba(240, 107, 69, 0.34);
+  color: #ffffff;
+}
+
 html {
   scroll-behavior: smooth;
   color-scheme: dark;
@@ -57,12 +62,13 @@ a:hover {
 
 code {
   font-family: var(--font-mono);
-  font-size: 0.88em;
-  padding: 2px 6px;
-  border-radius: 6px;
+  font-size: 0.87em;
+  padding: 1px 6px;
+  border-radius: 5px;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid var(--border);
-  color: #f8fafc;
+  color: #f1f5f9;
+  white-space: nowrap;
 }
 
 .container {
@@ -209,11 +215,8 @@ code {
   font-weight: 800;
 }
 
-.text-gradient {
-  background: linear-gradient(120deg, #ffffff 10%, #ff9d7a 55%, #f0ad43 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+.text-accent {
+  color: #f3936b;
 }
 
 .hero p.lead {
@@ -472,22 +475,25 @@ code {
   padding: 0;
   margin: 16px 0 0;
   display: grid;
-  gap: 7px;
+  gap: 8px;
   font-size: 13.5px;
   color: var(--text-muted);
+  line-height: 1.55;
 }
 
 .card-meta-list li {
-  display: flex;
-  align-items: baseline;
-  gap: 8px;
+  position: relative;
+  padding-left: 16px;
 }
 
 .card-meta-list li::before {
   content: "▸";
+  position: absolute;
+  left: 0;
+  top: 0;
   color: var(--accent);
   font-size: 11px;
-  flex: none;
+  line-height: 1.95;
 }
 
 .card-footer-links {
